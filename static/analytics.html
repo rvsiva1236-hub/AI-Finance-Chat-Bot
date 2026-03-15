@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Analytics - AI Finance Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="/static/style.css?v=11">
+</head>
+
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+        <div class="nav-left">
+            <div class="hamburger" id="hamburger-btn"><ion-icon name="menu-outline"></ion-icon></div>
+            <div class="app-title"><ion-icon name="business"></ion-icon> FinanceBot</div>
+        </div>
+        <div class="user-profile"><ion-icon name="person"></ion-icon></div>
+    </header>
+
+    <!-- Sidebar Navigation Menu -->
+    <div class="overlay" id="sidebar-overlay"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>Menu</h2>
+            <div class="close-btn" id="close-sidebar"><ion-icon name="close-outline"></ion-icon></div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/dashboard"><ion-icon name="grid-outline"></ion-icon> Dashboard</a>
+            <a href="/chat"><ion-icon name="chatbubbles-outline"></ion-icon> Chatbot</a>
+            <a href="/expenses"><ion-icon name="receipt-outline"></ion-icon> Expense Tracker</a>
+            <a href="/interest"><ion-icon name="calculator-outline"></ion-icon> Interest Calculator</a>
+            <a href="/savings"><ion-icon name="wallet-outline"></ion-icon> Savings Calculator</a>
+            <a href="/goals"><ion-icon name="flag-outline"></ion-icon> Financial Goals</a>
+            <a href="/analytics" class="active"><ion-icon name="pie-chart-outline"></ion-icon> Analytics</a>
+        </nav>
+        <div class="sidebar-nav sidebar-bottom">
+            <a href="/settings"><ion-icon name="settings-outline"></ion-icon> Settings</a>
+            <a href="/logout"><ion-icon name="log-out-outline"></ion-icon> Logout</a>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <div class="content-card dashboard-card" id="analytics-report">
+            <div class="calc-header analytics-header">
+                <div>
+                    <ion-icon name="pie-chart" style="font-size: 40px; color: var(--primary);"></ion-icon>
+                    <h3>Financial Analytics</h3>
+                    <p>Deep dive into your net worth, spending ratios, and AI analysis.</p>
+                </div>
+                <div class="analytics-actions">
+                    <button class="btn-secondary" onclick="exportAnalyticsCSV()">
+                        <ion-icon name="document-text-outline"></ion-icon> CSV
+                    </button>
+                    <button class="btn-primary" onclick="exportAnalyticsPDF()">
+                        <ion-icon name="download-outline"></ion-icon> PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="analytics-cards">
+                <div class="summary-card">
+                    <h4>Total Spending</h4>
+                    <p class="amount" id="analytics-total-spending">₹0</p>
+                </div>
+                <div class="summary-card">
+                    <h4>Total Savings (Goals)</h4>
+                    <p class="amount amount-success" id="analytics-total-savings">₹0</p>
+                </div>
+                <div class="summary-card">
+                    <h4>Budget Remaining</h4>
+                    <p class="amount amount-budget" id="analytics-budget-remaining">₹0</p>
+                    <div class="progress" style="margin-top:10px;">
+                        <div class="progress-bar" id="analytics-budget-bar" style="width:0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters" style="margin-top: 20px;">
+                <select id="analytics-filter-month" onchange="renderAnalytics()">
+                    <option value="All">All Months</option>
+                    <option value="0">January</option>
+                    <option value="1">February</option>
+                    <option value="2">March</option>
+                    <option value="3">April</option>
+                    <option value="4">May</option>
+                    <option value="5">June</option>
+                    <option value="6">July</option>
+                    <option value="7">August</option>
+                    <option value="8">September</option>
+                    <option value="9">October</option>
+                    <option value="10">November</option>
+                    <option value="11">December</option>
+                </select>
+                <select id="analytics-filter-category" onchange="renderAnalytics()">
+                    <option value="All">All Categories</option>
+                    <option value="Food">Food</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="analytics-charts-container">
+                <div class="chart-box">
+                    <h4 style="margin-bottom: 10px; text-align: left; width: 100%; color: var(--text-main);">Expense
+                        Category Chart</h4>
+                    <canvas id="analyticsCategoryChart"></canvas>
+                </div>
+                <div class="chart-box">
+                    <h4 style="margin-bottom: 10px; text-align: left; width: 100%; color: var(--text-main);">Monthly
+                        Spending Graph</h4>
+                    <canvas id="analyticsMonthlyChart"></canvas>
+                </div>
+            </div>
+
+            <!-- AI Financial Insights -->
+            <div class="analytics-ai-section">
+                <!-- Insight -->
+                <div class="ai-card insight">
+                    <h4><ion-icon name="bulb-outline"></ion-icon> AI Suggestion</h4>
+                    <p id="analytics-insight-text">Loading insights...</p>
+                </div>
+                <!-- Budget Risk -->
+                <div class="ai-card warning" id="analytics-warning-card">
+                    <h4><ion-icon name="warning-outline"></ion-icon> Budget Risk Detection</h4>
+                    <p id="analytics-warning-text">Looking good! You are on track with your budget.</p>
+                </div>
+                <!-- Spending Prediction -->
+                <div class="ai-card prediction">
+                    <h4><ion-icon name="trending-up-outline"></ion-icon> Spending Prediction</h4>
+                    <p id="analytics-prediction-text">Predicted spending next month: ₹0</p>
+                </div>
+            </div>
+
+            <!-- Financial Trends -->
+            <div class="analytics-trends">
+                <h4 style="color: var(--primary); margin-bottom: 10px;">Recent Financial Trends</h4>
+                <p id="analytics-trends-text">Not enough data to show trends.</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/script.js?v=11"></script>
+</body>
+
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Finance Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="/static/style.css?v=6">
+</head>
+
+<body class="landing-body">
+    <!-- Huge background blurred blobs for aesthetic like the screenshot -->
+    <div class="blob"
+        style="width: 800px; height: 800px; background: #f1f5f9; top: -200px; left: -200px; opacity: 0.6;"></div>
+    <div class="blob"
+        style="width: 600px; height: 600px; background: #e2e8f0; bottom: -100px; right: -100px; filter: blur(120px); opacity: 0.5;">
+    </div>
+
+    <!-- Navigation Header -->
+    <nav class="landing-nav">
+        <div class="landing-logo">
+            <ion-icon name="business" style="color: #1e3a8a;"></ion-icon> FinanceBot
+        </div>
+        <div class="landing-links">
+            <a href="/" class="active">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+            <a href="/login" class="get-started-btn">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- Main Hero Section -->
+    <main class="landing-hero">
+        <h1 class="hero-title">
+            Connecting your finances<br>
+            <span class="text-blue">with Intelligence</span>
+        </h1>
+        <p class="hero-subtitle">
+            From emerging investors to everyday savers, AI Finance Assistant gives everyone<br>
+            a space to track their wealth, calculate returns, and connect with answers.
+        </p>
+        <div class="hero-actions">
+            <!-- Redirects them to the Login page as requested -->
+            <a href="/login" class="btn-primary">
+                Login Account <ion-icon name="arrow-forward-outline"></ion-icon>
+            </a>
+            <a href="/login" class="btn-secondary">
+                <ion-icon name="play-outline" style="color: #1e3a8a; font-size: 20px;"></ion-icon> Watch Trailer
+            </a>
+        </div>
+
+        <!-- Generated Hero Illustration -->
+        <div class="hero-image-wrapper">
+            <img src="/static/ai_hero.png" alt="AI Financial Illustration" class="hero-img">
+        </div>
+    </main>
+
+</body>
+
+</html>

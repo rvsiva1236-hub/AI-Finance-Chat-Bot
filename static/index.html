@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Finance Assistant - Chat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="/static/style.css?v=6">
+</head>
+
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+        <div class="nav-left">
+            <div class="hamburger" id="hamburger-btn"><ion-icon name="menu-outline"></ion-icon></div>
+            <div class="app-title"><ion-icon name="business"></ion-icon> FinanceBot</div>
+        </div>
+        <div class="user-profile"><ion-icon name="person"></ion-icon></div>
+    </header>
+
+    <!-- Sidebar Navigation Menu -->
+    <div class="overlay" id="sidebar-overlay"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>Menu</h2>
+            <div class="close-btn" id="close-sidebar"><ion-icon name="close-outline"></ion-icon></div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/dashboard"><ion-icon name="grid-outline"></ion-icon> Dashboard</a>
+            <a href="/chat" class="active"><ion-icon name="chatbubbles-outline"></ion-icon> Chatbot</a>
+            <a href="/expenses"><ion-icon name="receipt-outline"></ion-icon> Expense Tracker</a>
+            <a href="/interest"><ion-icon name="calculator-outline"></ion-icon> Interest Calculator</a>
+            <a href="/savings"><ion-icon name="wallet-outline"></ion-icon> Savings Calculator</a>
+            <a href="/goals"><ion-icon name="flag-outline"></ion-icon> Financial Goals</a>
+            <a href="/analytics"><ion-icon name="pie-chart-outline"></ion-icon> Analytics</a>
+        </nav>
+        <div class="sidebar-nav sidebar-bottom">
+            <a href="/settings"><ion-icon name="settings-outline"></ion-icon> Settings</a>
+            <a href="/logout"><ion-icon name="log-out-outline"></ion-icon> Logout</a>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <div class="content-card">
+            <div class="chat-header">
+                <ion-icon name="planet-outline" style="font-size: 24px;"></ion-icon>
+                <h3 style="font-weight: 600;">Financial AI Chatbot</h3>
+            </div>
+            <div class="chat-box" id="chat-box">
+                <div class="message bot">
+                    <div class="msg-icon"><ion-icon name="robot-outline"></ion-icon></div>
+                    <div class="msg-bubble">Hello! I am your AI Finance Assistant. How can I help you manage your
+                        finances today?</div>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <form id="chat-form">
+                    <input type="text" id="chat-input" placeholder="Ask about savings, loans, budgeting..." required
+                        autocomplete="off">
+                    <button type="submit" id="send-btn">
+                        <span>Send</span>
+                        <ion-icon name="send"></ion-icon>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/script.js?v=3"></script>
+</body>
+
+</html>

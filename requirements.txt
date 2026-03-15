@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic
+transformers
+tf-keras
+torch
+sqlalchemy
+passlib[bcrypt]
+python-multipart

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker - AI Finance Assistant</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="/static/style.css">
+
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <!-- Top Navigation -->
+    <header class="top-nav">
+        <div class="nav-left">
+            <div class="hamburger" id="hamburger-btn">
+                <ion-icon name="menu-outline"></ion-icon>
+            </div>
+
+            <div class="app-title">
+                <ion-icon name="business"></ion-icon> FinanceBot
+            </div>
+        </div>
+
+        <div class="user-profile">
+            <ion-icon name="person"></ion-icon>
+        </div>
+    </header>
+
+
+    <!-- Sidebar -->
+    <div class="overlay" id="sidebar-overlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <h2>Menu</h2>
+            <div class="close-btn" id="close-sidebar">
+                <ion-icon name="close-outline"></ion-icon>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="/dashboard">
+                <ion-icon name="grid-outline"></ion-icon>
+                Dashboard
+            </a>
+
+            <a href="/chat">
+                <ion-icon name="chatbubbles-outline"></ion-icon>
+                Chatbot
+            </a>
+
+            <a href="/expenses" class="active">
+                <ion-icon name="receipt-outline"></ion-icon>
+                Expense Tracker
+            </a>
+
+            <a href="/interest">
+                <ion-icon name="calculator-outline"></ion-icon>
+                Interest Calculator
+            </a>
+
+            <a href="/savings">
+                <ion-icon name="wallet-outline"></ion-icon>
+                Savings Calculator
+            </a>
+
+            <a href="/goals">
+                <ion-icon name="flag-outline"></ion-icon>
+                Financial Goals
+            </a>
+
+            <a href="/analytics">
+                <ion-icon name="pie-chart-outline"></ion-icon>
+                Analytics
+            </a>
+
+        </nav>
+
+        <div class="sidebar-nav sidebar-bottom">
+
+            <a href="/settings">
+                <ion-icon name="settings-outline"></ion-icon>
+                Settings
+            </a>
+
+            <a href="/logout">
+                <ion-icon name="log-out-outline"></ion-icon>
+                Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <div class="content-card dashboard-card">
+
+            <div class="calc-header">
+                <ion-icon name="receipt" style="font-size:40px;color:var(--primary);"></ion-icon>
+                <h3>Expense Tracker</h3>
+                <p>Log your daily spending to visualize your financial habits.</p>
+            </div>
+
+
+            <div class="tracker-layout">
+
+                <!-- LEFT COLUMN -->
+
+                <div class="tracker-left">
+
+
+                    <!-- Budget Section -->
+
+                    <div class="budget-section">
+
+                        <div class="budget-header">
+                            <h4>Monthly Budget: ₹<span id="budget-total">10000</span></h4>
+                            <span id="budget-percentage">0%</span>
+                        </div>
+
+                        <div class="progress">
+                            <div class="progress-bar" id="progress" style="width:0%"></div>
+                        </div>
+
+                        <p id="budget-text" class="budget-sub">
+                            ₹0 spent out of ₹10000
+                        </p>
+
+                        <p>
+                            ₹ <span id="spent">0</span> spent
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- Add Expense -->
+
+                    <div class="expense-form-container">
+
+                        <h4>Add New Expense</h4>
+
+                        <div class="expense-form">
+
+                            <input type="number" id="expense-amount" placeholder="Amount ₹">
+
+                            <select id="expense-category">
+                                <option value="Food">Food</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Bills">Bills</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Other">Other</option>
+                            </select>
+
+                            <input type="date" id="expense-date">
+
+                            <input type="text" id="expense-note" placeholder="Note">
+
+                            <button class="btn-primary" onclick="addExpense()">
+                                Add Expense
+                            </button>
+
+                        </div>
+                    </div>
+
+
+
+                    <!-- AI Insight -->
+
+                    <div class="ai-insight-box">
+
+                        <h4>
+                            <ion-icon name="flash"></ion-icon>
+                            AI Insight
+                        </h4>
+
+                        <p id="ai-insight-text">
+                            Loading insights...
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- RIGHT COLUMN -->
+
+                <div class="tracker-right">
+
+
+                    <!-- Charts -->
+
+                    <div class="charts-container">
+
+                        <div class="chart-box">
+                            <canvas id="categoryPieChart"></canvas>
+                        </div>
+
+                        <div class="chart-box">
+                            <canvas id="weeklyBarChart"></canvas>
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Transactions -->
+
+                    <div class="transactions-section">
+
+                        <div class="transactions-header">
+
+                            <h4 style="color:var(--primary);">
+                                Transaction History
+                            </h4>
+
+                            <button onclick="exportCSV()" class="btn-secondary">
+                                <ion-icon name="download-outline"></ion-icon>
+                                Export CSV
+                            </button>
+
+                        </div>
+
+
+
+                        <!-- Filters -->
+
+                        <div class="filters">
+
+                            <select id="filter-category" onchange="renderExpenses()">
+
+                                <option value="All">All Categories</option>
+                                <option value="Food">Food</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Bills">Bills</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Other">Other</option>
+
+                            </select>
+
+                            <input type="date" id="filter-date" onchange="renderExpenses()">
+
+                            <button class="btn-clear" onclick="clearFilters()">
+                                Clear
+                            </button>
+
+                        </div>
+
+
+
+                        <!-- Expense Table -->
+
+                        <div class="table-container">
+
+                            <table class="expense-table">
+
+                                <thead>
+
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Category</th>
+                                        <th>Note</th>
+                                        <th>Amount</th>
+                                        <th>Action</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="expenseTable">
+
+                                    <!-- dynamic rows -->
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- JavaScript -->
+
+    <script src="/static/script.js"></script>
+
+</body>
+
+</html>

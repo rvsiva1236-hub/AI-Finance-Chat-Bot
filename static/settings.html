@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - AI Finance Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="/static/style.css?v=6">
+</head>
+
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+        <div class="nav-left">
+            <div class="hamburger" id="hamburger-btn"><ion-icon name="menu-outline"></ion-icon></div>
+            <div class="app-title"><ion-icon name="business"></ion-icon> FinanceBot</div>
+        </div>
+        <div class="user-profile"><ion-icon name="person"></ion-icon></div>
+    </header>
+
+    <!-- Sidebar Navigation Menu -->
+    <div class="overlay" id="sidebar-overlay"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>Menu</h2>
+            <div class="close-btn" id="close-sidebar"><ion-icon name="close-outline"></ion-icon></div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/dashboard"><ion-icon name="grid-outline"></ion-icon> Dashboard</a>
+            <a href="/chat"><ion-icon name="chatbubbles-outline"></ion-icon> Chatbot</a>
+            <a href="/expenses"><ion-icon name="receipt-outline"></ion-icon> Expense Tracker</a>
+            <a href="/interest"><ion-icon name="calculator-outline"></ion-icon> Interest Calculator</a>
+            <a href="/savings"><ion-icon name="wallet-outline"></ion-icon> Savings Calculator</a>
+            <a href="/goals"><ion-icon name="flag-outline"></ion-icon> Financial Goals</a>
+            <a href="/analytics"><ion-icon name="pie-chart-outline"></ion-icon> Analytics</a>
+        </nav>
+        <div class="sidebar-nav sidebar-bottom">
+            <a href="/settings" class="active"><ion-icon name="settings-outline"></ion-icon> Settings</a>
+            <a href="/logout"><ion-icon name="log-out-outline"></ion-icon> Logout</a>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <div class="content-card">
+            <div class="calc-body">
+                <div class="calc-header">
+                    <ion-icon name="settings" style="font-size: 40px; color: var(--text-muted);"></ion-icon>
+                    <h3>Application Settings</h3>
+                    <p>Configure your profile, notification preferences, and region data.</p>
+                </div>
+
+                <div style="text-align: center; color: var(--text-muted); padding: 40px;">
+                    <i>Configuration options implementation arriving soon.</i>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/script.js?v=4"></script>
+</body>
+
+</html>

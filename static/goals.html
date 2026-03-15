@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Goals - AI Finance Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/static/style.css?v=9">
+</head>
+
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+        <div class="nav-left">
+            <div class="hamburger" id="hamburger-btn"><ion-icon name="menu-outline"></ion-icon></div>
+            <div class="app-title"><ion-icon name="business"></ion-icon> FinanceBot</div>
+        </div>
+        <div class="user-profile"><ion-icon name="person"></ion-icon></div>
+    </header>
+
+    <!-- Sidebar Navigation Menu -->
+    <div class="overlay" id="sidebar-overlay"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>Menu</h2>
+            <div class="close-btn" id="close-sidebar"><ion-icon name="close-outline"></ion-icon></div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/dashboard"><ion-icon name="grid-outline"></ion-icon> Dashboard</a>
+            <a href="/chat"><ion-icon name="chatbubbles-outline"></ion-icon> Chatbot</a>
+            <a href="/expenses"><ion-icon name="receipt-outline"></ion-icon> Expense Tracker</a>
+            <a href="/interest"><ion-icon name="calculator-outline"></ion-icon> Interest Calculator</a>
+            <a href="/savings"><ion-icon name="wallet-outline"></ion-icon> Savings Calculator</a>
+            <a href="/goals" class="active"><ion-icon name="flag-outline"></ion-icon> Financial Goals</a>
+            <a href="/analytics"><ion-icon name="pie-chart-outline"></ion-icon> Analytics</a>
+        </nav>
+        <div class="sidebar-nav sidebar-bottom">
+            <a href="/settings"><ion-icon name="settings-outline"></ion-icon> Settings</a>
+            <a href="/logout"><ion-icon name="log-out-outline"></ion-icon> Logout</a>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <div class="content-card dashboard-card">
+            <div class="calc-header">
+                <ion-icon name="flag" style="font-size: 40px; color: var(--primary);"></ion-icon>
+                <h3>Financial Goals</h3>
+                <p>Track your milestones like buying a house, car, or retiring early.</p>
+            </div>
+
+            <div class="tracker-layout">
+                <!-- Left Column -->
+                <div class="tracker-left">
+                    <div class="goal-form-container">
+                        <h4>Create New Goal</h4>
+                        <div class="goal-form">
+                            <input type="text" id="goal-name" placeholder="Goal Name (e.g., Buy Laptop)" required
+                                autocomplete="off">
+                            <input type="number" id="goal-target" placeholder="Target Amount ₹" required
+                                autocomplete="off">
+                            <input type="number" id="goal-saved" placeholder="Current Savings ₹" required
+                                autocomplete="off">
+                            <input type="date" id="goal-date" required>
+                            <select id="goal-category">
+                                <option value="Emergency Fund">Emergency Fund</option>
+                                <option value="Travel">Travel</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Education">Education</option>
+                                <option value="House">House</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <button class="btn-primary" onclick="addGoal()"
+                                style="width: 100%; justify-content: center;">Add Goal</button>
+                        </div>
+                    </div>
+
+                    <!-- AI Insights Box -->
+                    <div class="ai-insight-box">
+                        <h4><ion-icon name="hardware-chip"></ion-icon> AI Goal Suggestions</h4>
+                        <p id="ai-goal-insight">Add some goals to receive personalized smart saving plans and
+                            predictions!</p>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="tracker-right">
+                    <div class="goals-list-container" id="goals-list">
+                        <!-- Dynamic Goal Cards inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Money Modal (Hidden by default) -->
+        <div id="add-money-modal" class="modal-overlay">
+            <div class="modal-card">
+                <h4>Add Money to Goal</h4>
+                <p id="add-money-target-name"></p>
+                <div class="input-group" style="margin-top: 15px;">
+                    <input type="number" id="add-money-input" placeholder="Amount ₹" autocomplete="off">
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-clear" onclick="closeAddMoneyModal()">Cancel</button>
+                    <button class="btn-primary" onclick="confirmAddMoney()">Add</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/script.js?v=9"></script>
+</body>
+
+</html>

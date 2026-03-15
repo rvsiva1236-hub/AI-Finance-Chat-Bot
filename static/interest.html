@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interest Calculator - AI Finance Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="/static/style.css?v=6">
+</head>
+
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+        <div class="nav-left">
+            <div class="hamburger" id="hamburger-btn"><ion-icon name="menu-outline"></ion-icon></div>
+            <div class="app-title"><ion-icon name="business"></ion-icon> FinanceBot</div>
+        </div>
+        <div class="user-profile"><ion-icon name="person"></ion-icon></div>
+    </header>
+
+    <!-- Sidebar Navigation Menu -->
+    <div class="overlay" id="sidebar-overlay"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>Menu</h2>
+            <div class="close-btn" id="close-sidebar"><ion-icon name="close-outline"></ion-icon></div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/dashboard"><ion-icon name="grid-outline"></ion-icon> Dashboard</a>
+            <a href="/chat"><ion-icon name="chatbubbles-outline"></ion-icon> Chatbot</a>
+            <a href="/expenses"><ion-icon name="receipt-outline"></ion-icon> Expense Tracker</a>
+            <a href="/interest" class="active"><ion-icon name="calculator-outline"></ion-icon> Interest Calculator</a>
+            <a href="/savings"><ion-icon name="wallet-outline"></ion-icon> Savings Calculator</a>
+            <a href="/goals"><ion-icon name="flag-outline"></ion-icon> Financial Goals</a>
+            <a href="/analytics"><ion-icon name="pie-chart-outline"></ion-icon> Analytics</a>
+        </nav>
+        <div class="sidebar-nav sidebar-bottom">
+            <a href="/settings"><ion-icon name="settings-outline"></ion-icon> Settings</a>
+            <a href="/logout"><ion-icon name="log-out-outline"></ion-icon> Logout</a>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <div class="content-card">
+            <div class="calc-body">
+                <div class="calc-header">
+                    <ion-icon name="calculator" style="font-size: 40px; color: var(--primary);"></ion-icon>
+                    <h3>Interest Calculator</h3>
+                    <p>Calculate your simple interest and total returns securely.</p>
+                </div>
+
+                <div class="input-group">
+                    <label>Principal Amount (₹)</label>
+                    <input type="number" id="int-p" placeholder="Enter original amount" required autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label>Interest Rate (%)</label>
+                    <input type="number" step="0.01" id="int-r" placeholder="Annual interest rate" required
+                        autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label>Time (Years)</label>
+                    <input type="number" step="1" id="int-t" placeholder="Duration in years" required
+                        autocomplete="off">
+                </div>
+
+                <button id="calc-interest-btn" class="calc-btn">Calculate Interest</button>
+
+                <div class="result-box" id="interest-result">
+                    <!-- Result will be injected here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/script.js?v=4"></script>
+</body>
+
+</html>
